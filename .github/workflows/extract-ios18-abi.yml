@@ -31,10 +31,10 @@ jobs:
     runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: device
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: UniXNU/UniXNU
           ref: 6a8a3639b16b2bae452034e3701b03d8d9a4b111
@@ -62,7 +62,7 @@ jobs:
           python3 device/scripts/extract-ios18-abi.py "${args[@]}"
       - name: upload extracted metadata and policies
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ios18-abi-${{ inputs.profile || 'iPhone14,3-22G100' }}
           retention-days: 3

@@ -46,30 +46,30 @@ jobs:
       UNIXNU_LAB_PASSWORD: ${{ secrets.UNIXNU_LAB_PASSWORD }}
     steps:
       - name: Check out device sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: device
           submodules: recursive
       - name: Check out core sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: UniXNU/UniXNU
           ref: ${{ inputs.core_ref }}
           path: UniXNU
           submodules: recursive
       - name: Check out firmware sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: UniXNU/uefi-sheng
           ref: 8156d2e54a9f57818dc8b415a1a7dc28ad9ba4be
           path: uefi-sheng
           submodules: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
       - name: Restore build inputs
         id: build-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           key: sheng-macos27-build-v1-${{ runner.os }}-${{ github.run_id }}
           restore-keys: sheng-macos27-build-v1-${{ runner.os }}-
@@ -133,7 +133,7 @@ jobs:
           PYTHON
       - name: Restore kernel compile records
         id: kernel-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           key: ${{ steps.kernel-sdk.outputs.key }}-${{ github.run_id }}
           restore-keys: ${{ steps.kernel-sdk.outputs.key }}-
@@ -158,7 +158,7 @@ jobs:
         run: scripts/package.sh --os macos-27 --uefi ../uefi-sheng
       - name: Publish shader inventory
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shader-inventory
           path: |
@@ -194,13 +194,13 @@ jobs:
             cp "$target/userdata/userdata-root.json" artifacts/
             zstd -T0 -3 --sparse "$target/userdata/userdata-root.img" -o artifacts/userdata-root.img.zst
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sheng-macos-27
           path: artifacts/
           compression-level: 0
           retention-days: 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: build-logs
@@ -213,7 +213,7 @@ jobs:
           retention-days: 1
       - name: Save build inputs
         if: always() && steps.build-images.outcome == 'success' && steps.build-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           key: sheng-macos27-build-v1-${{ runner.os }}-${{ github.run_id }}
           path: |
@@ -228,7 +228,7 @@ jobs:
             device/.cache/firmware
       - name: Save kernel compile records
         if: always() && steps.build-images.outcome == 'success' && steps.kernel-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           key: ${{ steps.kernel-sdk.outputs.key }}-${{ github.run_id }}
           path: |

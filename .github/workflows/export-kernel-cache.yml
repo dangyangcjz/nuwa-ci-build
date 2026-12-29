@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Select the kernel Xcode
         run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           key: ${{ inputs.cache_key }}
           fail-on-cache-miss: true
@@ -115,7 +115,7 @@ jobs:
               xcode=subprocess.check_output(['xcodebuild', '-version'], text=True)), indent=2) + '\n')
           PY
           tar -C export -cf - toolchain | zstd -T2 -3 -o export/compiler-toolchain.tar.zst
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: local-kernel-build-inputs
           path: |

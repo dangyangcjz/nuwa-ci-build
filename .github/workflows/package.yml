@@ -91,7 +91,7 @@ jobs:
             echo "runtime_target=$RUNTIME_TARGET"
             echo "build_userdata=$BUILD_USERDATA"
           } >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: device
           submodules: recursive
@@ -231,7 +231,7 @@ jobs:
             git apply "$p"
           done
           python3 tests/source_fetch_test.py -v
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: UniXNU/UniXNU
           ref: 6a8a3639b16b2bae452034e3701b03d8d9a4b111
@@ -250,13 +250,13 @@ jobs:
             git update-index --cacheinfo 160000,f08daaacce161c5eb462c5fc29fc3aded248e1a9,drivers/AppleKeyStoreState
             echo "::warning::AppleKeyStoreState pinned at f08daaa"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: UniXNU/NativeMetal
           ref: 46e522aa14d1ee44737b507b442fb0204e431352
           path: UniXNU/drivers/NativeMetal
           submodules: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: UniXNU/Adreno740
           ref: 9bf9160945029173f2c64a688f8caed8d74927c5
@@ -310,7 +310,7 @@ jobs:
             echo "apply ArmCpu $p"
             git -C drivers/ArmCpu apply "$PWD/$p"
           done
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: pubglite55/uefi-nuwa
           path: uefi-nuwa
@@ -345,7 +345,7 @@ jobs:
           echo "id=${XCODE_ID}${CLANG_HASH}" >> "$GITHUB_OUTPUT"
       - name: restore rustup 1.98.0 cache
         id: rustup-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.rustup/toolchains/1.98.0-*
@@ -475,7 +475,7 @@ jobs:
           [ "$ok" = 1 ]
       - name: save rustup 1.98.0 cache
         if: steps.rustup-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ~/.rustup/toolchains/1.98.0-*
@@ -501,7 +501,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('key=' + os.environ['SEED_PREFIX'] + '-' + hashlib.sha256(os.environ['SEED'].encode()).hexdigest()[:16] + '\n')
           PY
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: data-cache
         with:
           path: |
@@ -539,7 +539,7 @@ jobs:
           PY
       - name: restore fileset-reference cache
         id: fileset-ref-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             UniXNU/out/nuwa/${{ steps.vars.outputs.os_profile }}/${{ steps.vars.outputs.defconfig }}/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf
@@ -549,7 +549,7 @@ jobs:
           key: fileset-ref-v1-${{ steps.vars.outputs.os_profile }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.xcode.outputs.id }}-${{ steps.pins.outputs.unixnu_sha }}-${{ hashFiles('device/patches/xnu-11417/**', 'device/unixnu-patches/**', 'device/configs/*_defconfig', 'device/feeds.toml') }}
       - name: restore runtime compiler cache
         id: runtime-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             UniXNU/out/nuwa/${{ steps.vars.outputs.os_profile }}/${{ steps.vars.outputs.defconfig }}/tree/.cache/mesa-work
@@ -563,7 +563,7 @@ jobs:
           key: runtime-v2-${{ steps.vars.outputs.os_profile }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.xcode.outputs.id }}-${{ steps.pins.outputs.unixnu_sha }}-${{ steps.pins.outputs.nativemetal_sha }}-${{ hashFiles('device/board.toml', 'device/patches/nativemetal/**', 'device/unixnu-patches/0003-*.patch', 'device/unixnu-patches/0014-*.patch', 'UniXNU/scripts/build-native-metal-plugin.py', 'UniXNU/scripts/build-turnip-darwin.py', 'UniXNU/scripts/data/adreno-compiler-inputs.json') }}
       - name: restore uefi build cache
         id: uefi-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             uefi-nuwa/Build
@@ -585,7 +585,7 @@ jobs:
           fi
       - name: restore unicorn ios arm64 cache
         if: steps.vars.outputs.os_profile == 'ios-18.6.2-22G100' && (steps.fp-engines-check.outputs.enabled == 'true' || inputs.redwood_nacd == true)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: device/.cache/unicorn-ios
           key: nuwa-unicorn-ios-arm64-v1-${{ hashFiles('device/scripts/build-fuxi-sapd.py') }}
@@ -627,7 +627,7 @@ jobs:
             --output "$RUNNER_TEMP/fuxi-sapd"
       - name: restore WindySha/iOSStore NAC source cache
         if: steps.vars.outputs.os_profile == 'ios-18.6.2-22G100' && inputs.redwood_nacd == true
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: device/.cache/iosstore
           key: nuwa-iosstore-nac-v1-9883225cbacb7af257477d009eaa2ef1dda2abba-${{ hashFiles('device/scripts/build-redwood-nacd.py') }}
@@ -799,7 +799,7 @@ jobs:
           assert doc.get('cxx_objc_personality_imports') == 0, doc
           print('PASS: NativeMetal iOS 18 bundle gpu-build.json verified:', doc.get('driver_rev'), doc.get('target'))
           PY
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: always() && steps.data-cache.outputs.cache-hit != 'true' && hashFiles(format('UniXNU/out/nuwa/{0}/{1}/runtime/data.dbr', steps.vars.outputs.os_profile, steps.vars.outputs.defconfig)) != ''
         with:
           path: |
@@ -808,7 +808,7 @@ jobs:
           key: ${{ steps.seed-key.outputs.key }}-${{ steps.vars.outputs.os_profile }}
       - name: save fileset-reference cache
         if: always() && steps.fileset-ref-cache.outputs.cache-hit != 'true' && hashFiles(format('UniXNU/out/nuwa/{0}/{1}/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf', steps.vars.outputs.os_profile, steps.vars.outputs.defconfig)) != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             UniXNU/out/nuwa/${{ steps.vars.outputs.os_profile }}/${{ steps.vars.outputs.defconfig }}/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf
@@ -831,7 +831,7 @@ jobs:
           fi
       - name: save runtime compiler cache
         if: steps.runtime-cache.outputs.cache-hit != 'true' && steps.runtime-cache-cap.outputs.save == 'yes'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             UniXNU/out/nuwa/${{ steps.vars.outputs.os_profile }}/${{ steps.vars.outputs.defconfig }}/tree/.cache/mesa-work
@@ -856,14 +856,14 @@ jobs:
           fi
       - name: save uefi build cache
         if: steps.uefi-cache.outputs.cache-hit != 'true' && steps.uefi-cache-cap.outputs.save == 'yes'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             uefi-nuwa/Build
           key: ${{ steps.uefi-cache.outputs.cache-primary-key }}
       - name: installation seed backup
         if: always() && hashFiles(format('UniXNU/out/nuwa/{0}/{1}/runtime/data.dbr', steps.vars.outputs.os_profile, steps.vars.outputs.defconfig)) != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: installation-seed-${{ steps.vars.outputs.os_profile }}
           retention-days: 1
@@ -872,7 +872,7 @@ jobs:
             UniXNU/out/nuwa/*/*/runtime/inputs.json
       - name: logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: logs-${{ steps.vars.outputs.os_profile }}${{ inputs.usb_debug && '-usb-debug' || '' }}
           retention-days: 3
@@ -880,7 +880,7 @@ jobs:
             UniXNU/out/nuwa/*/*/logs/*.log
       - name: prelink inputs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: prelink-inputs-${{ steps.vars.outputs.os_profile }}
           retention-days: 3
@@ -891,7 +891,7 @@ jobs:
             UniXNU/out/nuwa/*/*/tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf
             UniXNU/out/nuwa/*/*/kernel/.prelink-*/*.json
       - name: images
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: images-${{ steps.vars.outputs.os_profile }}${{ inputs.usb_debug && '-usb-debug' || '' }}
           retention-days: 1
@@ -906,7 +906,7 @@ jobs:
             UniXNU/out/nuwa/*/*/userdata/unixnu-root-v2.json
       - name: unixnu root pieces a
         if: steps.vars.outputs.build_userdata == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unixnu-pieces-a-${{ steps.vars.outputs.os_profile }}
           retention-days: 1
@@ -916,7 +916,7 @@ jobs:
             UniXNU/out/nuwa/*/*/userdata/sparse-a/*
       - name: unixnu root pieces b
         if: steps.vars.outputs.build_userdata == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: unixnu-pieces-b-${{ steps.vars.outputs.os_profile }}
           retention-days: 1
