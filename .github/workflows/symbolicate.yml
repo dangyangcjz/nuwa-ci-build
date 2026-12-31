@@ -26,10 +26,10 @@ jobs:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: device
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: UniXNU/UniXNU
           ref: 6a8a3639b16b2bae452034e3701b03d8d9a4b111
@@ -97,7 +97,7 @@ jobs:
               finally:
                   subprocess.run(['hdiutil', 'detach', '-force', dev], check=False)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: nuwa-symbolicate-${{ inputs.os }}

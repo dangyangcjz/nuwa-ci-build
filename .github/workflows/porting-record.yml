@@ -10,16 +10,16 @@ jobs:
     name: Porting record
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: device
           fetch-depth: 0
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: UniXNU/UniXNU
           ref: 6a8a3639b16b2bae452034e3701b03d8d9a4b111
           path: tools
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Validate structure and changed areas
